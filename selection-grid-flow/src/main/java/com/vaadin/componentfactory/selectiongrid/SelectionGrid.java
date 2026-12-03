@@ -180,7 +180,11 @@ public class SelectionGrid<T> extends Grid<T> {
 		DataCommunicator<T> dataCommunicator = super.getDataCommunicator();
 		Set<T> newSelectedItems = new HashSet<>();
 		int from = Math.min(fromIndex, toIndex);
-		int to = Math.max(fromIndex, toIndex) + 1;
+		int itemCount = dataCommunicator.getItemCount();
+		if (from >= itemCount) {
+			return newSelectedItems;
+		}
+        int to = Math.min(itemCount, Math.max(fromIndex, toIndex) + 1);
 		int pageSize = dataCommunicator.getPageSize();
 		if (to - from < (pageSize * 2) - 3) {
 			// if the range to be retrieved is smaller than 2 pages
