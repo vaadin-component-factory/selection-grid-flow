@@ -33,6 +33,7 @@ import com.vaadin.flow.data.renderer.LitRenderer;
 import com.vaadin.flow.data.selection.SelectionModel;
 import com.vaadin.flow.function.SerializableComparator;
 import com.vaadin.flow.function.ValueProvider;
+import com.vaadin.flow.js.JsSnippets;
 
 import tools.jackson.databind.node.ObjectNode;
 
@@ -192,8 +193,8 @@ public class SelectionTreeGrid<T> extends TreeGrid<T> {
     @Override
     public Column<T> addHierarchyColumn(ValueProvider<T, ?> valueProvider) {
         Column<T> column = addColumn(LitRenderer.<T> of(
-                "<vaadin-grid-tree-toggle @click=${onClick} .leaf=${!item.children} .expanded=${model.expanded} .level=${model.level}>"
-                        + "</vaadin-grid-tree-toggle>${item.name}")
+                JsSnippets.of(SelectionTreeGridTemplates.class)
+                        .hierarchyColumnRenderer())
                 .withProperty("children",
                         item -> getDataCommunicator().hasChildren(item))
                 .withProperty("name",
@@ -251,9 +252,7 @@ public class SelectionTreeGrid<T> extends TreeGrid<T> {
 		if (this.getSelectionModel() instanceof SelectionModel.Multi) {
 	        getElement().getNode().runWhenAttached(ui ->
             ui.beforeClientResponse(this, context -> {
-            	getElement().executeJs(
-                        "if (this.querySelector('vaadin-grid-flow-selection-column')) {" +
-                                " this.querySelector('vaadin-grid-flow-selection-column').hidden = $0 }", !multiSelectionColumnVisible);
+            	getElement().callJsFunction("setMultiSelectionColumnHidden", !multiSelectionColumnVisible);
             	this.recalculateColumnWidths();
             }));
 		}
@@ -273,7 +272,7 @@ public class SelectionTreeGrid<T> extends TreeGrid<T> {
 	 * @param persistentCheckboxSelection - true to make the checkbox selection persistent, false otherwise
 	 */
 	public void setPersistentCheckboxSelection(boolean persistentCheckboxSelection) {
-		this.getElement().executeJs("this.classicCheckboxSelection = $0", !persistentCheckboxSelection);
+		this.getElement().setProperty("classicCheckboxSelection", !persistentCheckboxSelection);
 		this.persistentCheckboxSelection = persistentCheckboxSelection;
 	}
 
