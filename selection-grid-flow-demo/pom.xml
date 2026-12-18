@@ -6,11 +6,11 @@
     <parent>
         <groupId>com.vaadin.componentfactory</groupId>
         <artifactId>selection-grid-flow-root</artifactId>
-        <version>4.0.2</version>
+        <version>4.0.3-SNAPSHOT</version>
     </parent>
 
     <artifactId>selection-grid-flow-demo</artifactId>
-    <version>4.0.2</version>
+    <version>4.0.3-SNAPSHOT</version>
 
     <name>Selection Grid Demo</name>
     <packaging>war</packaging>
