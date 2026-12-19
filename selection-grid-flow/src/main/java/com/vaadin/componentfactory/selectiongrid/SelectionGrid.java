@@ -351,9 +351,7 @@ public class SelectionGrid<T> extends Grid<T> {
 		if (this.getSelectionModel() instanceof SelectionModel.Multi) {
 	        getElement().getNode().runWhenAttached(ui ->
             ui.beforeClientResponse(this, context -> {
-            	getElement().executeJs(
-                        "if (this.querySelector('vaadin-grid-flow-selection-column')) {" +
-                                " this.querySelector('vaadin-grid-flow-selection-column').hidden = $0 }", !multiSelectionColumnVisible);
+            	getElement().callJsFunction("setMultiSelectionColumnHidden", !multiSelectionColumnVisible);
             	this.recalculateColumnWidths();
             }));
 		}
@@ -375,7 +373,7 @@ public class SelectionGrid<T> extends Grid<T> {
 	 * @param persistentCheckboxSelection - true to make the checkbox selection persistent, false otherwise
 	 */
 	public void setPersistentCheckboxSelection(boolean persistentCheckboxSelection) {
-		this.getElement().executeJs("this.classicCheckboxSelection = $0", !persistentCheckboxSelection);
+		this.getElement().setProperty("classicCheckboxSelection", !persistentCheckboxSelection);
 		this.persistentCheckboxSelection = persistentCheckboxSelection;
 	}
 

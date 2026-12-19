@@ -74,6 +74,13 @@ class VcfSelectionGridElement extends ElementMixin(ThemableMixin(GridElement)) {
       this.__focusOnCellAfterScroll = cellIndex;
     };
 
+    setMultiSelectionColumnHidden(hidden) {
+      const selectionColumn = this.querySelector('vaadin-grid-flow-selection-column');
+      if (selectionColumn) {
+        selectionColumn.hidden = hidden;
+      }
+    }
+
     static get is() {
         /** prefix with vaadin because grid column requires this **/
         return 'vaadin-selection-grid';
